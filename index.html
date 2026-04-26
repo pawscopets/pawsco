@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawsCo — Premium Pet Supplies for Dogs & Cats</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#FDF9F3;--warm:#F7EDDA;--bark:#2C1A0E;--bark-mid:#6B4226;--bark-light:#C49A6C;
+  --orange:#E8622A;--orange-light:#FDEADE;--orange-dark:#C94E1E;
+  --green:#4A7C59;--green-light:#EAF4ED;
+  --blue:#2563EB;--text:#1C0F06;--muted:#9C7B5E;--white:#FFFFFF;
+  --shadow:0 4px 24px rgba(44,26,14,0.10);
+  --shadow-lg:0 12px 48px rgba(44,26,14,0.15);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--warm);}
+::-webkit-scrollbar-thumb{background:var(--bark-light);border-radius:10px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(253,249,243,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(44,26,14,0.07);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:900;color:var(--bark);text-decoration:none;display:flex;align-items:center;gap:0.4rem;}
+.logo-paw{font-size:1.4rem;}
+.logo span{color:var(--orange);}
+.nav-center{display:flex;gap:0.3rem;align-items:center;}
+.nav-link{text-decoration:none;font-size:0.88rem;font-weight:500;color:var(--muted);padding:0.4rem 0.9rem;border-radius:100px;transition:all .2s;}
+.nav-link:hover{color:var(--orange);background:var(--orange-light);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.search-bar{display:flex;align-items:center;background:var(--warm);border:1.5px solid transparent;border-radius:100px;padding:0.45rem 1rem;gap:0.5rem;transition:border .2s;}
+.search-bar:focus-within{border-color:var(--bark-light);}
+.search-bar input{border:none;background:transparent;font-family:'Outfit',sans-serif;font-size:0.85rem;color:var(--text);outline:none;width:160px;}
+.search-bar input::placeholder{color:var(--muted);}
+.search-icon{color:var(--muted);font-size:1rem;}
+.cart-btn{position:relative;background:var(--orange);color:white;border:none;border-radius:100px;padding:0.5rem 1.2rem;font-family:'Outfit',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:0.5rem;transition:background .2s,transform .15s;}
+.cart-btn:hover{background:var(--orange-dark);transform:scale(1.03);}
+.cart-count{background:white;color:var(--orange);border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;}
+
+/* HERO */
+.hero{min-height:100vh;padding:68px 5% 0;display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;gap:3rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--cream) 55%,var(--warm) 100%);z-index:0;}
+.hero-blob{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:60% 40% 50% 50% / 40% 60% 40% 60%;background:radial-gradient(circle at 40% 40%,#ffd4b5 0%,var(--warm) 60%,transparent 100%);opacity:0.6;animation:blobPulse 8s ease-in-out infinite;z-index:0;}
+@keyframes blobPulse{0%,100%{border-radius:60% 40% 50% 50% / 40% 60% 40% 60%;}50%{border-radius:40% 60% 40% 60% / 60% 40% 60% 40%;}}
+.hero-text{position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.4rem;background:var(--orange-light);color:var(--orange);font-size:0.78rem;font-weight:600;padding:0.35rem 0.9rem;border-radius:100px;margin-bottom:1.4rem;letter-spacing:0.5px;text-transform:uppercase;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(3rem,5.5vw,5rem);font-weight:900;line-height:1.02;color:var(--bark);margin-bottom:1.4rem;}
+.hero h1 em{font-style:italic;color:var(--orange);}
+.hero p{font-size:1.05rem;color:var(--muted);line-height:1.75;max-width:460px;margin-bottom:2.2rem;font-weight:300;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-primary{background:var(--orange);color:white;padding:0.85rem 1.8rem;border-radius:100px;text-decoration:none;font-weight:600;font-size:0.92rem;transition:all .2s;display:inline-flex;align-items:center;gap:0.5rem;border:none;cursor:pointer;font-family:'Outfit',sans-serif;}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,98,42,0.35);}
+.btn-outline{background:transparent;color:var(--bark);padding:0.85rem 1.8rem;border-radius:100px;text-decoration:none;font-weight:600;font-size:0.92rem;border:1.5px solid var(--bark-light);transition:all .2s;display:inline-flex;align-items:center;gap:0.5rem;}
+.btn-outline:hover{border-color:var(--bark);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:2rem;padding-top:2rem;border-top:1px solid rgba(44,26,14,0.08);}
+.stat-item{}
+.stat-num{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--bark);}
+.stat-label{font-size:0.78rem;color:var(--muted);font-weight:400;}
+.hero-visual{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;height:520px;}
+.hero-main-card{background:white;border-radius:28px;padding:2rem;box-shadow:var(--shadow-lg);width:280px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);animation:heroFloat 5s ease-in-out infinite;z-index:3;}
+@keyframes heroFloat{0%,100%{transform:translate(-50%,-50%) translateY(0);}50%{transform:translate(-50%,-50%) translateY(-14px);}}
+.hero-side-card{background:var(--green-light);border-radius:20px;padding:1.2rem 1.5rem;box-shadow:var(--shadow);width:190px;position:absolute;top:60px;right:20px;animation:heroFloat2 5s ease-in-out 1.2s infinite;z-index:2;}
+@keyframes heroFloat2{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.hero-bottom-card{background:var(--orange-light);border-radius:20px;padding:1.2rem 1.5rem;box-shadow:var(--shadow);width:185px;position:absolute;bottom:60px;left:20px;animation:heroFloat3 5s ease-in-out 0.6s infinite;z-index:2;}
+@keyframes heroFloat3{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.card-emoji{font-size:2.8rem;margin-bottom:0.6rem;display:block;}
+.card-tag{font-size:0.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;}
+.card-name{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:var(--bark);margin:0.2rem 0 0.3rem;}
+.card-price{font-size:1rem;font-weight:600;color:var(--orange);}
+.card-stars{color:#f59e0b;font-size:0.75rem;margin-top:0.3rem;}
+
+/* TRUST BAR */
+.trust-bar{background:var(--bark);padding:1rem 5%;display:flex;justify-content:center;align-items:center;gap:3rem;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:0.6rem;color:var(--bark-light);font-size:0.82rem;font-weight:500;}
+.trust-icon{font-size:1.1rem;}
+
+/* CATEGORIES */
+.section{padding:5rem 5%;}
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-tag{display:inline-block;background:var(--orange-light);color:var(--orange);font-size:0.75rem;font-weight:600;padding:0.3rem 0.9rem;border-radius:100px;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:0.8rem;}
+.section-title{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;color:var(--bark);margin-bottom:0.6rem;}
+.section-sub{color:var(--muted);font-size:1rem;font-weight:300;}
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.cat-card{border-radius:20px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:all .25s;text-decoration:none;display:block;position:relative;overflow:hidden;}
+.cat-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.cat-card:hover::before{opacity:1;}
+.cat-dog-food{background:linear-gradient(135deg,#FFF3E0,#FFE0B2);}
+.cat-cat-food{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);}
+.cat-toys{background:linear-gradient(135deg,#E3F2FD,#BBDEFB);}
+.cat-grooming{background:linear-gradient(135deg,#FCE4EC,#F8BBD9);}
+.cat-emoji{font-size:2.8rem;margin-bottom:0.8rem;display:block;}
+.cat-name{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:var(--bark);margin-bottom:0.3rem;}
+.cat-count{font-size:0.8rem;color:var(--muted);}
+
+/* PRODUCTS */
+.products-section{background:var(--white);padding:5rem 5%;}
+.filter-tabs{display:flex;gap:0.5rem;justify-content:center;margin-bottom:2.5rem;flex-wrap:wrap;}
+.filter-tab{background:var(--warm);color:var(--muted);border:none;border-radius:100px;padding:0.5rem 1.2rem;font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.filter-tab.active,.filter-tab:hover{background:var(--orange);color:white;}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.product-card{background:var(--cream);border-radius:20px;overflow:hidden;transition:all .25s;cursor:pointer;border:1.5px solid transparent;}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--bark-light);}
+.product-img{background:var(--warm);height:190px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:white;font-size:0.68rem;font-weight:700;padding:0.25rem 0.6rem;border-radius:100px;text-transform:uppercase;letter-spacing:0.5px;}
+.product-badge.new{background:var(--green);}
+.product-wishlist{position:absolute;top:10px;right:10px;background:white;border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:transform .2s;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.product-wishlist:hover{transform:scale(1.15);}
+.product-info{padding:1.2rem;}
+.product-category{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:0.3rem;}
+.product-name{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--bark);margin-bottom:0.4rem;line-height:1.3;}
+.product-rating{display:flex;align-items:center;gap:0.3rem;margin-bottom:0.6rem;}
+.stars{color:#f59e0b;font-size:0.75rem;}
+.rating-count{font-size:0.72rem;color:var(--muted);}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-size:1.1rem;font-weight:700;color:var(--bark);}
+.product-price .old{font-size:0.8rem;color:var(--muted);text-decoration:line-through;font-weight:400;margin-left:0.3rem;}
+.add-to-cart{background:var(--orange);color:white;border:none;border-radius:100px;padding:0.45rem 1rem;font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.add-to-cart:hover{background:var(--orange-dark);transform:scale(1.05);}
+
+/* PROMO BANNER */
+.promo-section{padding:4rem 5%;background:linear-gradient(135deg,var(--bark) 0%,#5C3420 100%);position:relative;overflow:hidden;}
+.promo-section::before{content:'🐾';position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:12rem;opacity:0.07;}
+.promo-inner{max-width:600px;}
+.promo-tag{display:inline-block;background:var(--orange);color:white;font-size:0.75rem;font-weight:700;padding:0.3rem 0.9rem;border-radius:100px;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+.promo-title{font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:white;line-height:1.1;margin-bottom:1rem;}
+.promo-title em{color:var(--orange);font-style:italic;}
+.promo-text{color:rgba(255,255,255,0.7);font-size:1rem;font-weight:300;margin-bottom:2rem;line-height:1.7;}
+.promo-input-group{display:flex;gap:0.8rem;max-width:420px;}
+.promo-input{flex:1;background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);border-radius:100px;padding:0.75rem 1.3rem;font-family:'Outfit',sans-serif;font-size:0.9rem;color:white;outline:none;transition:border .2s;}
+.promo-input::placeholder{color:rgba(255,255,255,0.45);}
+.promo-input:focus{border-color:var(--orange);}
+
+/* TESTIMONIALS */
+.testimonials-section{padding:5rem 5%;background:var(--warm);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.testimonial-card{background:white;border-radius:20px;padding:2rem;box-shadow:var(--shadow);}
+.testimonial-stars{color:#f59e0b;font-size:1rem;margin-bottom:1rem;}
+.testimonial-text{font-size:0.92rem;color:var(--text);line-height:1.75;margin-bottom:1.5rem;font-weight:300;}
+.testimonial-author{display:flex;align-items:center;gap:0.8rem;}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.author-name{font-size:0.88rem;font-weight:600;color:var(--bark);}
+.author-pet{font-size:0.75rem;color:var(--muted);}
+
+/* FOOTER */
+footer{background:var(--bark);color:rgba(255,255,255,0.7);padding:4rem 5% 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo{color:white;margin-bottom:1rem;display:inline-block;}
+.footer-brand p{font-size:0.85rem;line-height:1.7;max-width:260px;}
+.footer-col h4{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:white;margin-bottom:1.2rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-col a{text-decoration:none;font-size:0.85rem;color:rgba(255,255,255,0.6);transition:color .2s;}
+.footer-col a:hover{color:var(--orange);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;}
+.payment-icons{display:flex;gap:0.5rem;}
+.payment-icon{background:rgba(255,255,255,0.1);border-radius:6px;padding:0.3rem 0.6rem;font-size:0.72rem;font-weight:600;color:white;}
+
+/* CART DRAWER */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:800;opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;background:var(--cream);z-index:900;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,0.15);}
+.cart-drawer.open{transform:translateX(0);}
+.cart-header{padding:1.5rem;border-bottom:1px solid rgba(44,26,14,0.08);display:flex;justify-content:space-between;align-items:center;}
+.cart-header h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--bark);}
+.cart-close{background:var(--warm);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;transition:background .2s;}
+.cart-close:hover{background:var(--bark-light);color:white;}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem;}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--muted);}
+.cart-empty-icon{font-size:3rem;margin-bottom:1rem;}
+.cart-item{display:flex;gap:1rem;padding:1rem;background:white;border-radius:14px;margin-bottom:0.8rem;align-items:center;}
+.cart-item-img{width:60px;height:60px;background:var(--warm);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-size:0.88rem;font-weight:600;color:var(--bark);margin-bottom:0.2rem;}
+.cart-item-price{font-size:0.85rem;color:var(--orange);font-weight:600;}
+.cart-item-qty{display:flex;align-items:center;gap:0.5rem;margin-top:0.4rem;}
+.qty-btn{background:var(--warm);border:none;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.9rem;font-weight:700;color:var(--bark);transition:background .2s;}
+.qty-btn:hover{background:var(--bark-light);color:white;}
+.qty-num{font-size:0.85rem;font-weight:600;color:var(--bark);min-width:20px;text-align:center;}
+.cart-item-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0.2rem;transition:color .2s;}
+.cart-item-remove:hover{color:#e53e3e;}
+.cart-footer{padding:1.5rem;border-top:1px solid rgba(44,26,14,0.08);}
+.cart-subtotal{display:flex;justify-content:space-between;font-size:1rem;font-weight:600;color:var(--bark);margin-bottom:1.2rem;}
+.checkout-btn{width:100%;background:var(--orange);color:white;border:none;border-radius:100px;padding:1rem;font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:0.5rem;}
+.checkout-btn:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,98,42,0.4);}
+
+/* CHECKOUT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--cream);border-radius:28px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,0.3);transform:scale(0.95) translateY(20px);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+.modal-overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-header{padding:2rem 2rem 1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(44,26,14,0.08);}
+.modal-header h3{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--bark);}
+.modal-close{background:var(--warm);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;flex-shrink:0;}
+.modal-body{padding:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--bark);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;}
+.form-group input,.form-group select{width:100%;background:white;border:1.5px solid rgba(44,26,14,0.12);border-radius:12px;padding:0.7rem 1rem;font-family:'Outfit',sans-serif;font-size:0.9rem;color:var(--text);outline:none;transition:border .2s;}
+.form-group input:focus,.form-group select:focus{border-color:var(--orange);}
+.geegpay-info{background:var(--orange-light);border-radius:14px;padding:1.2rem;margin-bottom:1.5rem;display:flex;gap:0.8rem;align-items:flex-start;}
+.geegpay-info-icon{font-size:1.4rem;flex-shrink:0;}
+.geegpay-info-text{font-size:0.82rem;color:var(--bark-mid);line-height:1.6;}
+.geegpay-info-text strong{color:var(--bark);font-weight:600;}
+.order-summary{background:white;border-radius:14px;padding:1.2rem;margin-bottom:1.5rem;}
+.order-summary h4{font-family:'Fraunces',serif;font-size:0.95rem;font-weight:700;color:var(--bark);margin-bottom:0.8rem;}
+.order-line{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--muted);margin-bottom:0.4rem;}
+.order-total{display:flex;justify-content:space-between;font-size:1rem;font-weight:700;color:var(--bark);border-top:1px solid rgba(44,26,14,0.08);padding-top:0.8rem;margin-top:0.8rem;}
+.place-order-btn{width:100%;background:var(--orange);color:white;border:none;border-radius:100px;padding:1rem;font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:0.5rem;}
+.place-order-btn:hover{background:var(--orange-dark);box-shadow:0 6px 20px rgba(232,98,42,0.4);}
+
+/* SUCCESS */
+.success-screen{text-align:center;padding:3rem 2rem;display:none;}
+.success-screen.show{display:block;}
+.success-icon{font-size:4rem;margin-bottom:1rem;animation:successPop .5s cubic-bezier(.4,0,.2,1);}
+@keyframes successPop{0%{transform:scale(0);}70%{transform:scale(1.2);}100%{transform:scale(1);}}
+.success-title{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--bark);margin-bottom:0.5rem;}
+.success-text{color:var(--muted);font-size:0.92rem;line-height:1.7;margin-bottom:1.5rem;}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--bark);color:white;padding:0.8rem 1.5rem;border-radius:100px;font-size:0.88rem;font-weight:500;z-index:2000;transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:0.5rem;box-shadow:0 8px 24px rgba(0,0,0,0.25);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .products-grid{grid-template-columns:repeat(3,1fr);}
+  .categories-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:88px;}
+  .hero p{margin:0 auto 2rem;}
+  .hero-btns{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-visual{display:none;}
+  .nav-center{display:none;}
+  .search-bar{display:none;}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .testimonials-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .cart-drawer{width:100%;}
+  .trust-bar{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><span class="logo-paw">🐾</span> Paws<span>Co</span></a>
+  <ul class="nav-center" style="list-style:none;display:flex;">
+    <li><a href="#categories" class="nav-link">Categories</a></li>
+    <li><a href="#products" class="nav-link">Shop</a></li>
+    <li><a href="#deals" class="nav-link">Deals</a></li>
+    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search for products...">
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-text">
+    <div class="hero-badge">🇺🇸 Free Shipping on Orders $49+</div>
+    <h1>Everything Your <em>Pets</em> Love & Need</h1>
+    <p>Premium food, fun toys, and top-tier grooming supplies for your dogs and cats. Trusted by 50,000+ US pet owners.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🐶 Shop Now</a>
+      <a href="#categories" class="btn-outline">Browse Categories →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Happy Pet Parents</div></div>
+      <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+      <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Avg. Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-main-card">
+      <span class="card-emoji">🦴</span>
+      <div class="card-tag">Bestseller</div>
+      <div class="card-name">Chicken Crunch Treats</div>
+      <div class="card-price">$14.99</div>
+      <div class="card-stars">⭐⭐⭐⭐⭐ (342)</div>
+    </div>
+    <div class="hero-side-card">
+      <span class="card-emoji">🧸</span>
+      <div class="card-tag">New Arrival</div>
+      <div class="card-name">Squeaky Ball Set</div>
+      <div class="card-price">$19.99</div>
+    </div>
+    <div class="hero-bottom-card">
+      <span class="card-emoji">🛁</span>
+      <div class="card-tag">Top Rated</div>
+      <div class="card-name">Grooming Kit</div>
+      <div class="card-price">$34.99</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🚚</span> Free shipping over $49</div>
+  <div class="trust-item"><span class="trust-icon">↩️</span> 30-day easy returns</div>
+  <div class="trust-item"><span class="trust-icon">🔒</span> Secure Geegpay checkout</div>
+  <div class="trust-item"><span class="trust-icon">⭐</span> 4.9/5 from 10,000+ reviews</div>
+  <div class="trust-item"><span class="trust-icon">🐾</span> Vet-approved products</div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-header">
+    <div class="section-tag">Shop by Category</div>
+    <h2 class="section-title">What Are You Looking For?</h2>
+    <p class="section-sub">From daily nutrition to fun playtime — we've got it all.</p>
+  </div>
+  <div class="categories-grid">
+    <a href="#products" class="cat-card cat-dog-food" onclick="filterProducts('dog-food')">
+      <span class="cat-emoji">🐶</span>
+      <div class="cat-name">Dog Food & Treats</div>
+      <div class="cat-count">42 products</div>
+    </a>
+    <a href="#products" class="cat-card cat-cat-food" onclick="filterProducts('cat-food')">
+      <span class="cat-emoji">🐱</span>
+      <div class="cat-name">Cat Food & Treats</div>
+      <div class="cat-count">38 products</div>
+    </a>
+    <a href="#products" class="cat-card cat-toys" onclick="filterProducts('toys')">
+      <span class="cat-emoji">🧸</span>
+      <div class="cat-name">Toys & Accessories</div>
+      <div class="cat-count">65 products</div>
+    </a>
+    <a href="#products" class="cat-card cat-grooming" onclick="filterProducts('grooming')">
+      <span class="cat-emoji">✂️</span>
+      <div class="cat-name">Grooming & Health</div>
+      <div class="cat-count">51 products</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <div class="section-tag">Our Products</div>
+    <h2 class="section-title">Shop Our Collection</h2>
+    <p class="section-sub">Handpicked, vet-approved products your pets will love.</p>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterProducts('all',this)">All Products</button>
+    <button class="filter-tab" onclick="filterProducts('dog-food',this)">🐶 Dog Food</button>
+    <button class="filter-tab" onclick="filterProducts('cat-food',this)">🐱 Cat Food</button>
+    <button class="filter-tab" onclick="filterProducts('toys',this)">🧸 Toys</button>
+    <button class="filter-tab" onclick="filterProducts('grooming',this)">✂️ Grooming</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-section" id="deals">
+  <div class="promo-inner">
+    <div class="promo-tag">🎉 Limited Offer</div>
+    <h2 class="promo-title">Get <em>20% Off</em> Your First Order</h2>
+    <p class="promo-text">Join thousands of happy pet parents saving big on premium supplies. Subscribe to our newsletter and get your discount code instantly.</p>
+    <div class="promo-input-group">
+      <input type="email" class="promo-input" placeholder="Enter your email...">
+      <button class="btn-primary" onclick="subscribeNewsletter()">Get 20% Off 🎁</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="section-header">
+    <div class="section-tag">Customer Reviews</div>
+    <h2 class="section-title">Pet Parents Love Us</h2>
+    <p class="section-sub">Real reviews from real customers across the US.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">"My golden retriever absolutely goes crazy for the Chicken Crunch treats! Fast shipping, great packaging. Will be ordering every month."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div><div class="author-name">Sarah M.</div><div class="author-pet">Dog Mom — Austin, TX</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">"The grooming kit is incredible. My two cats actually enjoy bath time now! The quality is so much better than what I was buying at the pet store."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨</div>
+        <div><div class="author-name">James K.</div><div class="author-pet">Cat Dad — Chicago, IL</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">"Best pet store online. Easy checkout, arrived in 2 days. The interactive puzzle toy keeps my dog busy for hours. Highly recommend!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div><div class="author-name">Priya L.</div><div class="author-pet">Dog & Cat Mom — Miami, FL</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="color:white;">🐾 Paws<span>Co</span></a>
+      <p style="margin-top:0.8rem;">Premium pet supplies for dogs and cats across the United States. Vet-approved, pet-loved.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Dog Food & Treats</a></li>
+        <li><a href="#">Cat Food & Treats</a></li>
+        <li><a href="#">Toys & Accessories</a></li>
+        <li><a href="#">Grooming & Health</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns & Refunds</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 PawsCo. All rights reserved.</span>
+    <div class="payment-icons">
+      <span class="payment-icon">VISA</span>
+      <span class="payment-icon">MC</span>
+      <span class="payment-icon">GEEGPAY</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty.</p>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;">Add some goodies for your pet!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout 🔒</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🔒 Secure Checkout</h3>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body" id="checkoutBody">
+      <div class="geegpay-info">
+        <span class="geegpay-info-icon">💳</span>
+        <div class="geegpay-info-text"><strong>Powered by Geegpay</strong> — Secure payment processing. We accept Visa, Mastercard, and all major credit cards.</div>
+      </div>
+      <div class="order-summary" id="orderSummary"></div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+      <div class="form-group"><label>Shipping Address</label><input type="text" placeholder="123 Main Street"></div>
+      <div class="form-row">
+        <div class="form-group"><label>City</label><input type="text" placeholder="New York"></div>
+        <div class="form-group"><label>State</label>
+          <select><option>Select state</option><option>California</option><option>Texas</option><option>Florida</option><option>New York</option><option>Illinois</option><option>Pennsylvania</option><option>Ohio</option><option>Georgia</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>ZIP Code</label><input type="text" placeholder="10001"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+      </div>
+      <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Expiry Date</label><input type="text" placeholder="MM / YY" maxlength="7"></div>
+        <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="4"></div>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">🔒 Place Order via Geegpay</button>
+    </div>
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Order Placed Successfully!</div>
+      <p class="success-text">Thank you for your order! You'll receive a confirmation email shortly. Your pet's goodies are on their way! 🐾</p>
+      <button class="btn-primary" onclick="closeCheckout()" style="margin:0 auto;">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// PRODUCTS DATA
+const products = [
+  {id:1,name:"Chicken Crunch Treats",category:"dog-food",emoji:"🦴",price:14.99,oldPrice:18.99,badge:"Sale",rating:4.9,reviews:342},
+  {id:2,name:"Premium Dry Kibble",category:"dog-food",emoji:"🐶",price:32.99,oldPrice:null,badge:"Bestseller",rating:4.8,reviews:218},
+  {id:3,name:"Beef Jerky Strips",category:"dog-food",emoji:"🥩",price:12.99,oldPrice:null,badge:null,rating:4.7,reviews:156},
+  {id:4,name:"Puppy Starter Pack",category:"dog-food",emoji:"🍗",price:24.99,oldPrice:29.99,badge:"Sale",rating:4.9,reviews:98},
+  {id:5,name:"Salmon Pâté Wet Food",category:"cat-food",emoji:"🐟",price:18.99,oldPrice:null,badge:"Bestseller",rating:4.9,reviews:284},
+  {id:6,name:"Tuna Delight Treats",category:"cat-food",emoji:"🐱",price:9.99,oldPrice:null,badge:null,rating:4.7,reviews:193},
+  {id:7,name:"Indoor Cat Kibble",category:"cat-food",emoji:"🥣",price:28.99,oldPrice:34.99,badge:"Sale",rating:4.8,reviews:127},
+  {id:8,name:"Kitten Formula",category:"cat-food",emoji:"🍼",price:22.99,oldPrice:null,badge:"New",rating:4.6,reviews:64},
+  {id:9,name:"Squeaky Ball Set",category:"toys",emoji:"🧸",price:19.99,oldPrice:null,badge:"New",rating:4.8,reviews:412},
+  {id:10,name:"Interactive Puzzle Feeder",category:"toys",emoji:"🎯",price:27.99,oldPrice:34.99,badge:"Sale",rating:4.9,reviews:301},
+  {id:11,name:"Catnip Wand",category:"toys",emoji:"🪄",price:8.99,oldPrice:null,badge:null,rating:4.7,reviews:234},
+  {id:12,name:"Plush Rope Toy",category:"toys",emoji:"🪢",price:13.99,oldPrice:null,badge:"Bestseller",rating:4.8,reviews:178},
+  {id:13,name:"Pro Grooming Kit",category:"grooming",emoji:"✂️",price:34.99,oldPrice:44.99,badge:"Sale",rating:4.9,reviews:267},
+  {id:14,name:"Oatmeal Shampoo",category:"grooming",emoji:"🛁",price:16.99,oldPrice:null,badge:null,rating:4.7,reviews:189},
+  {id:15,name:"Dental Chew Sticks",category:"grooming",emoji:"🦷",price:11.99,oldPrice:null,badge:"New",rating:4.8,reviews:143},
+  {id:16,name:"Flea & Tick Spray",category:"grooming",emoji:"🌿",price:22.99,oldPrice:27.99,badge:"Sale",rating:4.6,reviews:98},
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+function renderProducts(filter='all'){
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter==='all' ? products : products.filter(p=>p.category===filter);
+  grid.innerHTML = filtered.map(p=>`
+    <div class="product-card">
+      <div class="product-img">
+        <span style="font-size:4rem;">${p.emoji}</span>
+        ${p.badge?`<span class="product-badge${p.badge==='New'?' new':''}">${p.badge}</span>`:''}
+        <button class="product-wishlist" onclick="wishlist(${p.id})">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category.replace('-',' ')}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">
+          <span class="stars">${'⭐'.repeat(Math.round(p.rating))}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">$${p.price.toFixed(2)}${p.oldPrice?`<span class="old">$${p.oldPrice.toFixed(2)}</span>`:''}</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})">+ Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(filter, btn){
+  currentFilter = filter;
+  renderProducts(filter);
+  if(btn){
+    document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  if(filter!=='all') document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function addToCart(id){
+  const product = products.find(p=>p.id===id);
+  const existing = cart.find(i=>i.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...product,qty:1});
+  updateCart();
+  showToast(`🐾 ${product.name} added to cart!`);
+}
+
+function removeFromCart(id){
+  cart = cart.filter(i=>i.id!==id);
+  updateCart();
+  renderCartItems();
+}
+
+function changeQty(id, delta){
+  const item = cart.find(i=>i.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) removeFromCart(id);
+  else { updateCart(); renderCartItems(); }
+}
+
+function updateCart(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+  renderCartItems();
+}
+
+function renderCartItems(){
+  const container = document.getElementById('cartItems');
+  const empty = document.getElementById('cartEmpty');
+  if(cart.length===0){
+    empty.style.display='block';
+    const items = container.querySelectorAll('.cart-item');
+    items.forEach(i=>i.remove());
+    return;
+  }
+  empty.style.display='none';
+  const existing = container.querySelectorAll('.cart-item');
+  existing.forEach(i=>i.remove());
+  cart.forEach(item=>{
+    const el = document.createElement('div');
+    el.className='cart-item';
+    el.innerHTML=`
+      <div class="cart-item-img">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">🗑️</button>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function openCheckout(){
+  if(cart.length===0){showToast('🛒 Your cart is empty!');return;}
+  closeCart();
+  const summary = document.getElementById('orderSummary');
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const shipping = total >= 49 ? 0 : 5.99;
+  summary.innerHTML=`<h4>Order Summary</h4>${cart.map(i=>`<div class="order-line"><span>${i.name} x${i.qty}</span><span>$${(i.price*i.qty).toFixed(2)}</span></div>`).join('')}
+  <div class="order-line"><span>Shipping</span><span>${shipping===0?'FREE ✅':'$'+shipping.toFixed(2)}</span></div>
+  <div class="order-total"><span>Total</span><span>$${(total+shipping).toFixed(2)}</span></div>`;
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCheckout(){
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.getElementById('successScreen').classList.remove('show');
+  document.getElementById('checkoutBody').style.display='block';
+  document.getElementById('successScreen').style.display='none';
+  document.body.style.overflow='';
+}
+
+function placeOrder(){
+  document.getElementById('checkoutBody').style.display='none';
+  document.getElementById('successScreen').style.display='block';
+  document.getElementById('successScreen').classList.add('show');
+  cart=[];
+  updateCart();
+}
+
+function wishlist(id){
+  const p = products.find(p=>p.id===id);
+  showToast(`❤️ ${p.name} added to wishlist!`);
+}
+
+function subscribeNewsletter(){
+  showToast('🎉 Check your email for your 20% off code!');
+}
+
+let toastTimeout;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// Card formatting
+document.addEventListener('input', e=>{
+  if(e.target.placeholder==='1234 5678 9012 3456'){
+    let v = e.target.value.replace(/\D/g,'').substring(0,16);
+    e.target.value = v.replace(/(.{4})/g,'$1 ').trim();
+  }
+  if(e.target.placeholder==='MM / YY'){
+    let v = e.target.value.replace(/\D/g,'').substring(0,4);
+    if(v.length>=2) v = v.substring(0,2)+' / '+v.substring(2);
+    e.target.value = v;
+  }
+});
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>
